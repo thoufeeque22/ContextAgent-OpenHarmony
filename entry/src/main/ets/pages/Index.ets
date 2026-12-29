@@ -386,6 +386,7 @@ struct Index {
         connectTimeout: 30000
       },
       (err, data) => {
+        httpRequest.destroy();
         if (source === 'context') this.isProcessingContext = false;
         else if (source === 'screen') this.screenState = 'idle';
         else if (source === 'action') this.actionState = 'idle';
